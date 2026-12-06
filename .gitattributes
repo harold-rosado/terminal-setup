@@ -1,0 +1,8 @@
+# Bash files and themes must keep LF line endings (bash fails with CRLF)
+*.bash  text eol=lf
+*.sh    text eol=lf
+*.toml  text eol=lf
+# Windows scripts
+*.ps1   text eol=crlf
+*.cmd   text eol=crlf
+*.md    text

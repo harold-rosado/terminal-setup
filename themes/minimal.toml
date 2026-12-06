@@ -1,0 +1,128 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# =============================================================================
+#  MINIMAL theme from terminal-setup
+#  Looks like:  user project main @a1b2c3d ➜
+#
+#  Want other colors? Change the values in the [palettes.colors] section
+#  below and save the file: you will see it on the next command.
+#    - You can use names: red, green, blue, yellow, purple, cyan, white, black
+#    - Or hex colors: "#ff8800"
+#  The default colors come from the Tailwind CSS palette (shade names in the
+#  comments). More shades to pick from: https://tailwindcss.com/docs/colors
+#
+#  Want to see more (Node.js version, Python, time...)? Look at the
+#  OPTIONAL EXTRAS section at the end of this file.
+#
+#  Open this file:              terminal-setup config
+#  Go back to original colors:  terminal-setup theme
+#  More options:                https://starship.rs/config/
+# =============================================================================
+
+palette = "colors"
+# true = leave an empty line between one command and the next
+add_newline = false
+command_timeout = 1000
+format = "$username$directory$git_branch$git_commit$git_status$package$nodejs$python$cmd_duration$time$line_break$character"
+# Shown when a command continues on a new line (plain ASCII on purpose: some
+# terminals, like VS Code's, print special characters here as raw codes)
+continuation_prompt = "[> ](bright-black)"
+
+[palettes.colors]
+user    = "#94a3b8"   # slate-400    your user name
+folder  = "#7dd3fc"   # sky-300      the current folder
+branch  = "#c4b5fd"   # violet-300   the git branch
+commit  = "#fde68a"   # amber-200    the commit (@a1b2c3d)
+changes = "#fda4af"   # rose-300     modified files (!, +, ?)
+ok      = "#34d399"   # emerald-400  arrow when the last command succeeded
+error   = "#fb7185"   # rose-400     arrow when the last command failed
+# Colors for the optional extras (see the end of the file)
+node    = "#86efac"   # green-300    Node.js version
+python  = "#5eead4"   # teal-300     Python version
+package = "#fdba74"   # orange-300   your project's version
+muted   = "#64748b"   # slate-500    command duration and time
+
+# -----------------------------------------------------------------------------
+#  Below is the shape of the prompt (you usually don't need to touch it)
+# -----------------------------------------------------------------------------
+[username]
+show_always = true
+format = "[$user]($style) "
+style_user = "user"
+style_root = "user"
+
+[directory]
+# 1 = only the current folder, 2 = two levels, 0 = full path
+truncation_length = 1
+style = "bold folder"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "branch"
+
+[git_commit]
+only_detached = false
+commit_hash_length = 7
+format = "[@$hash]($style) "
+style = "commit"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "changes"
+
+[character]
+success_symbol = "[➜](bold ok)"
+error_symbol = "[➜](bold error)"
+
+# =============================================================================
+#  OPTIONAL EXTRAS
+#
+#  Each extra below is off. To turn one on, change  disabled = true
+#  to  disabled = false  and save the file. To turn it off again, set it
+#  back to true. Extras only show up when they matter (for example, the
+#  Node.js version only inside a folder with a package.json).
+# =============================================================================
+
+# Version of your project, read from package.json, pyproject.toml, Cargo.toml...
+[package]
+disabled = true
+format = "[pkg $version]($style) "
+style = "package"
+
+# Node.js version, inside folders with package.json, .nvmrc, node_modules...
+# Note: to know the version, the prompt runs "node --version". If your Node
+# version manager installs missing versions by itself (nvm for Windows 2.x,
+# mise...), entering a project that asks for another version starts that
+# download. It only happens once per version.
+[nodejs]
+disabled = true
+format = "[node $version]($style) "
+style = "node"
+
+# Python version (and the virtual environment, if one is active)
+[python]
+disabled = true
+format = "[py $version( \\($virtualenv\\))]($style) "
+style = "python"
+
+# How long the last command took (only when it took 2 seconds or more)
+[cmd_duration]
+disabled = true
+min_time = 2000
+format = "[took $duration]($style) "
+style = "muted"
+
+# Current time (%H:%M = 24 hours, %I:%M %p = 12 hours)
+[time]
+disabled = true
+time_format = "%H:%M"
+format = "[$time]($style) "
+style = "muted"
+
+# Put the arrow on its own line, so long paths leave room to type
+[line_break]
+disabled = true
+
+# More languages work the same way: java, dotnet, rust, golang, php, ruby,
+# deno, bun, docker_context... Add $java (for example) to the format line at
+# the top of this file and see https://starship.rs/config/ for its options.
